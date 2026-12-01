@@ -12,9 +12,14 @@ if (!outDir) {
 }
 
 // Gate: entry.txt must be UTF-8 text of 1 to 160 characters, not only whitespace.
+// Named bounds (not magic numbers) so the gate reads as a rule, not a guess.
+const MIN_ENTRY_CHARS = 1;
+const MAX_ENTRY_CHARS = 160;
 const length = [...LINE].length;
-if (length < 1 || length > 160) {
-  throw new Error(`entry length ${length} is outside the 1-160 gate`);
+if (length < MIN_ENTRY_CHARS || length > MAX_ENTRY_CHARS) {
+  throw new Error(
+    `entry length ${length} is outside the ${MIN_ENTRY_CHARS}-${MAX_ENTRY_CHARS} gate`,
+  );
 }
 if (!LINE.trim()) {
   throw new Error("entry is only whitespace");
